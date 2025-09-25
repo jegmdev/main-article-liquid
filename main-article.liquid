@@ -1,0 +1,114 @@
+{% comment %}
+  ==============================================================
+  Snippet o Sección: main-article
+  Propósito: Mostrar el contenido completo del artículo de blog.
+  ==============================================================
+{% endcomment %}
+
+{% comment %}
+  Aseguramos que la variable 'article' esté disponible. 
+  En un archivo de plantilla como 'article.liquid', esto es automático.
+{% endcomment %}
+
+{% if article %}
+
+<div class="main-article-wrapper container">
+
+  <article class="main-article" role="article" aria-labelledby="ArticleTitle-{{ article.id }}">
+    <h1 class="main-article-title" id="ArticleTitle-{{ article.id }}">
+      {{ article.title }}
+    </h1>
+
+    <div class="main-article-content rte">
+      {% comment %} 
+        El atributo 'content' contiene el HTML completo del artículo. 
+      {% endcomment %}
+      {{ article.content }}
+    </div>
+
+    <div class="article-navigation">
+      <a href="{{ blog.url }}" class="button-back">
+        &larr; Volver al Blog
+      </a>
+    </div>
+
+  </article>
+
+</div>
+
+{% else %}
+  <p>El artículo no está disponible.</p>
+{% endif %}
+
+<style>
+  /* Estilos BÁSICOS y de RESET para el artículo */
+  .main-article-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  .main-article-title {
+    font-size: 2.5em;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  
+  .main-article-meta {
+    text-align: center;
+    color: #777;
+    font-size: 0.9em;
+    margin-bottom: 10px;
+  }
+
+  .article-author:before {
+    content: " | ";
+    margin: 0 5px;
+  }
+
+  .main-article-image img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .main-article-content {
+    line-height: 1.8;
+    font-size: 1.1em;
+    color: #333;
+  }
+
+  /* Estilos para el 'rte' (Rich Text Editor output) */
+  .main-article-content h2 {
+    font-size: 1.8em;
+    margin-top: 30px;
+    margin-bottom: 15px;
+  }
+  
+  .main-article-content p {
+    margin-bottom: 15px;
+  }
+  
+  .article-navigation {
+    margin-top: 40px;
+    text-align: left;
+  }
+  
+  .button-back {
+    display: inline-block;
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    text-decoration: none;
+    color: #333;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+  }
+  
+  .button-back:hover {
+    background-color: #f0f0f0;
+  }
+</style>
